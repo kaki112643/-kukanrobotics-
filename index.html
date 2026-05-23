@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KŪKAN ROBOTICS | 中国最先端ロボット・自動化製品</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Grotesk:wght@300;500;700&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-void: #020408;
+  --c-deep: #060c14;
+  --c-carbon: #0d1520;
+  --c-steel: #1a2535;
+  --c-mist: #8a9bb5;
+  --c-light: #c8d8f0;
+  --c-white: #eef3ff;
+  --c-cyan: #00e5ff;
+  --c-cyan-dim: #00a8bb;
+  --c-gold: #f0c060;
+  --c-gold-dim: #a07828;
+  --accent: #00e5ff;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --font-en: 'Space Grotesk', sans-serif;
+  --font-serif: 'Noto Serif JP', serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--c-void);
+  color: var(--c-white);
+  font-family: var(--font-jp);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--c-cyan);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform 0.15s ease, opacity 0.15s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--c-cyan);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: transform 0.4s cubic-bezier(.23,1,.32,1), opacity 0.3s;
+  opacity: 0.6;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(2,4,8,0.95) 0%, transparent 100%);
+  transition: background 0.3s;
+}
+nav.solid { background: rgba(2,4,8,0.97); backdrop-filter: blur(20px); }
+.nav-logo {
+  font-family: var(--font-en); font-weight: 700; font-size: 22px;
+  color: var(--c-white); letter-spacing: 4px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--c-cyan); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  color: var(--c-mist); text-decoration: none;
+  font-size: 13px; letter-spacing: 2px; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--c-cyan); }
+.nav-cart {
+  position: relative; cursor: pointer;
+  background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3);
+  padding: 10px 24px; border-radius: 2px;
+  font-size: 13px; letter-spacing: 2px; color: var(--c-cyan);
+  transition: all 0.2s;
+}
+.nav-cart:hover { background: rgba(0,229,255,0.2); }
+.cart-count {
+  position: absolute; top: -8px; right: -8px;
+  background: var(--c-gold); color: var(--c-void);
+  width: 20px; height: 20px; border-radius: 50%;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* HERO */
+#hero {
+  position: relative; width: 100vw; height: 100vh;
+  overflow: hidden; display: flex; align-items: flex-end;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0;
+}
+.hero-video-wrap iframe,
+.hero-video-wrap video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* Fallback if no video */
+.hero-bg-fallback {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgba(0,60,120,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 80% 80%, rgba(0,180,255,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% -20%, rgba(0,229,255,0.05) 0%, transparent 50%),
+    var(--c-void);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridDrift 20s linear infinite;
+}
+@keyframes gridDrift {
+  from { transform: translateY(0); }
+  to { transform: translateY(60px); }
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; }
+.hero-particles::before, .hero-particles::after {
+  content: '';
+  position: absolute;
+  width: 2px; height: 80px;
+  background: linear-gradient(transparent, var(--c-cyan), transparent);
+  animation: particleFall 6s ease-in-out infinite;
+  opacity: 0.4;
+}
+.hero-particles::before { left: 20%; animation-delay: 0s; }
+.hero-particles::after { left: 75%; animation-delay: 3s; }
+@keyframes particleFall {
+  0% { transform: translateY(-100px); opacity: 0; }
+  50% { opacity: 0.4; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(2,4,8,0.95) 0%,
+    rgba(2,4,8,0.6) 30%,
+    rgba(2,4,8,0.2) 60%,
+    rgba(2,4,8,0.1) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 10;
+  padding: 0 80px 100px;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 6px; color: var(--c-cyan);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 16px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 40px; height: 1px; background: var(--c-cyan);
+}
+.hero-title {
+  font-family: var(--font-serif); font-weight: 300;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.1; letter-spacing: -1px;
+  margin-bottom: 30px;
+}
+.hero-title em {
+  font-style: normal; color: var(--c-cyan);
+  display: block;
+}
+.hero-subtitle {
+  font-size: 16px; font-weight: 300;
+  color: var(--c-mist); line-height: 1.8;
+  max-width: 480px; margin-bottom: 50px;
+  letter-spacing: 0.5px;
+}
+.hero-ctas { display: flex; gap: 16px; align-items: center; }
+.btn-primary {
+  background: var(--c-cyan); color: var(--c-void);
+  padding: 14px 40px; font-size: 13px;
+  letter-spacing: 3px; font-weight: 700;
+  border: none; cursor: pointer; border-radius: 2px;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { background: #fff; transform: translateY(-2px); }
+.btn-ghost {
+  border: 1px solid rgba(200,216,240,0.3);
+  padding: 14px 40px; font-size: 13px;
+  letter-spacing: 3px; color: var(--c-mist);
+  background: transparent; cursor: pointer; border-radius: 2px;
+  transition: all 0.2s; text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--c-cyan); color: var(--c-cyan); }
+
+.hero-scroll {
+  position: absolute; right: 80px; bottom: 100px;
+  writing-mode: vertical-rl; letter-spacing: 4px;
+  font-size: 11px; color: var(--c-mist);
+  display: flex; align-items: center; gap: 20px;
+}
+.hero-scroll::after {
+  content: ''; width: 1px; height: 60px;
+  background: linear-gradient(transparent, var(--c-cyan));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { opacity: 0; transform: scaleY(0); }
+  50% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0); }
+}
+
+/* STATS BAND */
+.stats-band {
+  background: var(--c-deep);
+  border-top: 1px solid rgba(0,229,255,0.1);
+  border-bottom: 1px solid rgba(0,229,255,0.1);
+  padding: 40px 80px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-en); font-weight: 700; font-size: 36px;
+  color: var(--c-cyan); display: block; margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 12px; letter-spacing: 2px;
+  color: var(--c-mist); font-weight: 300;
+}
+
+/* MANIFESTO */
+.manifesto {
+  padding: 120px 80px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 120px; align-items: center;
+}
+.manifesto-text h2 {
+  font-family: var(--font-serif); font-weight: 300;
+  font-size: 44px; line-height: 1.3;
+  margin-bottom: 30px;
+}
+.manifesto-text h2 span { color: var(--c-gold); }
+.manifesto-text p {
+  font-size: 15px; font-weight: 300;
+  color: var(--c-mist); line-height: 2.1;
+  margin-bottom: 20px;
+}
+.manifesto-visual {
+  position: relative; height: 400px;
+}
+.manifesto-orb {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(0,160,200,0.3), rgba(0,40,80,0.1) 50%, transparent);
+  border: 1px solid rgba(0,229,255,0.15);
+  animation: orbPulse 4s ease-in-out infinite;
+}
+.manifesto-orb::before {
+  content: '';
+  position: absolute; inset: 20px; border-radius: 50%;
+  border: 1px solid rgba(0,229,255,0.08);
+  animation: orbPulse 4s ease-in-out infinite reverse;
+}
+.manifesto-orb::after {
+  content: '';
+  position: absolute; inset: 50px; border-radius: 50%;
+  border: 1px solid rgba(0,229,255,0.05);
+}
+@keyframes orbPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+
+/* SECTION HEADER */
+.section-header {
+  padding: 80px 80px 0;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 60px;
+}
+.section-header-left {}
+.section-tag {
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 5px; color: var(--c-cyan);
+  margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: var(--font-serif); font-weight: 300;
+  font-size: 42px; line-height: 1.2;
+}
+.section-sub {
+  font-size: 13px; color: var(--c-mist);
+  letter-spacing: 1px; padding-bottom: 8px;
+}
+
+/* CATEGORY TABS */
+.category-tabs {
+  padding: 0 80px;
+  display: flex; gap: 8px; margin-bottom: 60px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.cat-tab {
+  padding: 10px 28px; border-radius: 2px;
+  font-size: 13px; letter-spacing: 2px;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  border: 1px solid rgba(138,155,181,0.2); background: transparent;
+  color: var(--c-mist);
+}
+.cat-tab.active {
+  background: rgba(0,229,255,0.1);
+  border-color: rgba(0,229,255,0.4);
+  color: var(--c-cyan);
+}
+.cat-tab:hover { border-color: rgba(0,229,255,0.3); color: var(--c-light); }
+
+/* PRODUCTS GRID */
+.products-section { padding: 0 80px 120px; }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.product-card {
+  position: relative; overflow: hidden;
+  background: var(--c-deep);
+  cursor: pointer; transition: all 0.4s cubic-bezier(.23,1,.32,1);
+  border: 1px solid rgba(26,37,53,0.8);
+}
+.product-card:hover { 
+  border-color: rgba(0,229,255,0.3);
+  z-index: 2; transform: scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(0,229,255,0.1);
+}
+.product-img-wrap {
+  position: relative; padding-top: 75%; overflow: hidden;
+  background: var(--c-carbon);
+}
+.product-img-wrap img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: transform 0.6s cubic-bezier(.23,1,.32,1);
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.08); }
+.product-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--c-gold); color: var(--c-void);
+  font-size: 10px; letter-spacing: 2px; font-weight: 700;
+  padding: 4px 10px; border-radius: 2px;
+}
+.product-badge.new { background: var(--c-cyan); }
+.product-badge.hot { background: #ff4444; color: #fff; }
+.product-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(2,4,8,0.9) 0%, transparent 50%);
+}
+.product-body { padding: 24px; }
+.product-cat {
+  font-size: 11px; letter-spacing: 3px; color: var(--c-cyan);
+  margin-bottom: 8px; font-family: var(--font-en);
+}
+.product-name {
+  font-size: 18px; font-weight: 500; margin-bottom: 8px;
+  line-height: 1.3;
+}
+.product-desc {
+  font-size: 13px; color: var(--c-mist);
+  line-height: 1.7; margin-bottom: 20px;
+}
+.product-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.product-price {
+  font-family: var(--font-en); font-size: 22px; font-weight: 700;
+  color: var(--c-white);
+}
+.product-price small {
+  font-size: 12px; color: var(--c-mist); font-weight: 300; margin-left: 4px;
+}
+.btn-add {
+  background: transparent; border: 1px solid rgba(0,229,255,0.4);
+  color: var(--c-cyan); padding: 8px 20px;
+  font-size: 12px; letter-spacing: 2px; cursor: pointer;
+  border-radius: 2px; transition: all 0.2s;
+}
+.btn-add:hover { background: rgba(0,229,255,0.1); }
+
+/* PRODUCT DETAIL MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(2,4,8,0.95); backdrop-filter: blur(10px);
+  display: none; overflow-y: auto;
+}
+.modal-overlay.open { display: block; }
+.modal-inner {
+  min-height: 100vh; display: flex; align-items: flex-start;
+  justify-content: center; padding: 40px;
+}
+.modal-card {
+  background: var(--c-deep); max-width: 1100px; width: 100%;
+  border: 1px solid rgba(0,229,255,0.15); position: relative;
+}
+.modal-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px; cursor: pointer;
+  background: rgba(138,155,181,0.1); border: 1px solid rgba(138,155,181,0.2);
+  color: var(--c-mist); font-size: 20px; display: flex;
+  align-items: center; justify-content: center; border-radius: 2px;
+  transition: all 0.2s; z-index: 10;
+}
+.modal-close:hover { background: rgba(255,100,100,0.2); color: #fff; }
+.modal-layout { display: grid; grid-template-columns: 1fr 1fr; }
+.modal-media { position: relative; min-height: 500px; }
+.modal-video-wrap { 
+  width: 100%; aspect-ratio: 16/9;
+  background: var(--c-carbon); overflow: hidden;
+}
+.modal-video-wrap iframe {
+  width: 100%; height: 100%; border: none;
+}
+.modal-thumbs {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  padding: 4px;
+}
+.modal-thumb {
+  aspect-ratio: 1; overflow: hidden; cursor: pointer;
+  background: var(--c-carbon);
+  border: 2px solid transparent; transition: border-color 0.2s;
+}
+.modal-thumb.active { border-color: var(--c-cyan); }
+.modal-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.3s;
+}
+.modal-thumb:hover img { transform: scale(1.1); }
+.modal-info { padding: 50px 40px; overflow-y: auto; max-height: 800px; }
+.modal-cat { font-family: var(--font-en); font-size: 11px; letter-spacing: 4px; color: var(--c-cyan); margin-bottom: 10px; }
+.modal-title { font-family: var(--font-serif); font-size: 32px; font-weight: 300; margin-bottom: 16px; line-height: 1.2; }
+.modal-price-block { 
+  background: rgba(0,229,255,0.05); border: 1px solid rgba(0,229,255,0.15);
+  padding: 20px; margin-bottom: 30px; border-radius: 2px;
+}
+.modal-price-main {
+  font-family: var(--font-en); font-size: 36px; font-weight: 700; color: var(--c-white);
+}
+.modal-price-note {
+  font-size: 12px; color: var(--c-mist); margin-top: 6px; line-height: 1.7;
+}
+.modal-desc { font-size: 14px; color: var(--c-mist); line-height: 2; margin-bottom: 30px; }
+.modal-specs { margin-bottom: 30px; }
+.modal-specs h4 { font-size: 11px; letter-spacing: 3px; color: var(--c-cyan); margin-bottom: 16px; }
+.spec-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: var(--c-mist); }
+.spec-val { color: var(--c-light); font-weight: 500; }
+.modal-notice {
+  background: rgba(240,192,96,0.08); border: 1px solid rgba(240,192,96,0.2);
+  padding: 16px 20px; margin-bottom: 30px; font-size: 13px;
+  line-height: 1.8; color: #c8a040;
+}
+.modal-notice strong { color: var(--c-gold); display: block; margin-bottom: 4px; }
+.modal-qty { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.qty-label { font-size: 13px; color: var(--c-mist); }
+.qty-control { display: flex; align-items: center; gap: 0; }
+.qty-btn {
+  width: 36px; height: 36px; background: var(--c-carbon);
+  border: 1px solid rgba(138,155,181,0.2); color: var(--c-white);
+  cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.qty-btn:hover { background: var(--c-steel); }
+.qty-num {
+  width: 50px; height: 36px; background: var(--c-carbon);
+  border-top: 1px solid rgba(138,155,181,0.2); border-bottom: 1px solid rgba(138,155,181,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en); font-size: 16px;
+}
+.btn-order-now {
+  width: 100%; padding: 16px; background: var(--c-cyan); color: var(--c-void);
+  border: none; font-size: 14px; letter-spacing: 3px; font-weight: 700;
+  cursor: pointer; border-radius: 2px; transition: all 0.2s;
+}
+.btn-order-now:hover { background: #fff; transform: translateY(-2px); }
+
+/* GALLERY section */
+.gallery-section {
+  padding: 120px 0;
+  background: var(--c-deep);
+  border-top: 1px solid rgba(0,229,255,0.06);
+}
+.gallery-strip {
+  display: flex; gap: 4px; overflow-x: auto;
+  padding: 0 80px; scrollbar-width: none;
+}
+.gallery-strip::-webkit-scrollbar { display: none; }
+.gallery-img {
+  flex: 0 0 320px; height: 220px; overflow: hidden;
+  filter: grayscale(40%); transition: filter 0.4s;
+}
+.gallery-img:hover { filter: grayscale(0%); }
+.gallery-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ABOUT / MISSION */
+.mission {
+  padding: 160px 80px;
+  display: grid; grid-template-columns: 1fr 2fr;
+  gap: 80px;
+}
+.mission-label {
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 5px; color: var(--c-cyan);
+  padding-top: 8px;
+}
+.mission-body h2 {
+  font-family: var(--font-serif); font-size: 48px; font-weight: 300;
+  line-height: 1.2; margin-bottom: 40px;
+}
+.mission-body h2 span { color: var(--c-gold); }
+.mission-points {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+}
+.mission-point {}
+.mission-point-num {
+  font-family: var(--font-en); font-size: 11px;
+  color: var(--c-cyan); letter-spacing: 3px; margin-bottom: 12px;
+}
+.mission-point h4 { font-size: 16px; margin-bottom: 10px; font-weight: 500; }
+.mission-point p { font-size: 13px; color: var(--c-mist); line-height: 1.9; }
+
+/* INQUIRY */
+.inquiry-section {
+  padding: 120px 80px;
+  background: var(--c-carbon);
+  border-top: 1px solid rgba(0,229,255,0.08);
+}
+.inquiry-inner {
+  max-width: 700px; margin: 0 auto; text-align: center;
+}
+.inquiry-inner h2 {
+  font-family: var(--font-serif); font-size: 44px; font-weight: 300;
+  margin-bottom: 20px;
+}
+.inquiry-inner p { font-size: 14px; color: var(--c-mist); line-height: 1.9; margin-bottom: 50px; }
+.inquiry-form { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group {}
+.form-group label {
+  display: block; font-size: 11px; letter-spacing: 2px;
+  color: var(--c-cyan); margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: var(--c-deep);
+  border: 1px solid rgba(138,155,181,0.2);
+  color: var(--c-white); padding: 12px 16px;
+  font-family: var(--font-jp); font-size: 14px;
+  border-radius: 2px; transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: rgba(0,229,255,0.5);
+}
+.form-group textarea { height: 100px; resize: vertical; }
+.btn-submit {
+  background: var(--c-cyan); color: var(--c-void);
+  padding: 16px 60px; border: none; cursor: pointer;
+  font-size: 14px; letter-spacing: 3px; font-weight: 700;
+  border-radius: 2px; transition: all 0.2s; align-self: center;
+}
+.btn-submit:hover { background: #fff; }
+
+/* CART DRAWER */
+.cart-drawer {
+  position: fixed; top: 0; right: -500px; bottom: 0;
+  width: 480px; background: var(--c-carbon);
+  border-left: 1px solid rgba(0,229,255,0.15);
+  z-index: 1500; transition: right 0.4s cubic-bezier(.23,1,.32,1);
+  display: flex; flex-direction: column;
+  padding: 0;
+}
+.cart-drawer.open { right: 0; }
+.cart-head {
+  padding: 30px 30px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-head h3 { font-size: 16px; letter-spacing: 3px; }
+.cart-body { flex: 1; overflow-y: auto; padding: 20px 30px; }
+.cart-item {
+  display: grid; grid-template-columns: 70px 1fr auto;
+  gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  align-items: start;
+}
+.cart-item-img { 
+  width: 70px; height: 70px; overflow: hidden; background: var(--c-deep);
+}
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-name { font-size: 14px; margin-bottom: 4px; }
+.cart-item-qty { font-size: 12px; color: var(--c-mist); }
+.cart-item-price { font-family: var(--font-en); font-size: 15px; font-weight: 700; }
+.cart-remove { color: var(--c-mist); cursor: pointer; font-size: 18px; line-height: 1; margin-top: 4px; }
+.cart-foot {
+  padding: 20px 30px 30px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.cart-total-row {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--c-mist); margin-bottom: 8px;
+}
+.cart-grand { font-size: 24px; font-family: var(--font-en); font-weight: 700; color: var(--c-white); }
+.cart-shipping-note {
+  font-size: 12px; color: var(--c-gold); margin: 12px 0 20px;
+  line-height: 1.7; padding: 12px; background: rgba(240,192,96,0.08);
+  border: 1px solid rgba(240,192,96,0.15);
+}
+.btn-checkout {
+  width: 100%; padding: 16px; background: var(--c-cyan); color: var(--c-void);
+  border: none; font-size: 14px; letter-spacing: 3px; font-weight: 700;
+  cursor: pointer; border-radius: 2px; transition: all 0.2s;
+}
+.btn-checkout:hover { background: #fff; }
+.cart-empty { text-align: center; color: var(--c-mist); padding: 60px 0; font-size: 14px; }
+
+/* CHECKOUT MODAL */
+.checkout-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(2,4,8,0.97); backdrop-filter: blur(20px);
+  display: none; overflow-y: auto;
+}
+.checkout-overlay.open { display: block; }
+.checkout-inner {
+  max-width: 800px; margin: 0 auto; padding: 80px 40px;
+}
+.checkout-inner h2 {
+  font-family: var(--font-serif); font-size: 36px; font-weight: 300;
+  margin-bottom: 10px;
+}
+.checkout-inner > p { font-size: 13px; color: var(--c-mist); margin-bottom: 50px; }
+.checkout-section-title {
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 4px; color: var(--c-cyan); margin: 40px 0 20px;
+}
+.checkout-notice {
+  background: rgba(240,192,96,0.08); border: 1px solid rgba(240,192,96,0.2);
+  padding: 20px; font-size: 13px; line-height: 2; color: #c8a040; margin: 30px 0;
+}
+.checkout-notice h4 { color: var(--c-gold); margin-bottom: 8px; font-size: 14px; }
+.checkout-form { display: flex; flex-direction: column; gap: 16px; }
+.checkout-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.checkout-form .form-group label {
+  display: block; font-size: 11px; letter-spacing: 2px;
+  color: var(--c-cyan); margin-bottom: 8px;
+}
+.checkout-form input, .checkout-form select, .checkout-form textarea {
+  width: 100%; background: var(--c-deep);
+  border: 1px solid rgba(138,155,181,0.2);
+  color: var(--c-white); padding: 12px 16px;
+  font-family: var(--font-jp); font-size: 14px;
+  border-radius: 2px; transition: border-color 0.2s;
+  outline: none;
+}
+.checkout-form input:focus, .checkout-form select:focus { border-color: rgba(0,229,255,0.5); }
+.order-summary-card {
+  background: rgba(0,229,255,0.04); border: 1px solid rgba(0,229,255,0.12);
+  padding: 24px; margin: 30px 0;
+}
+.order-summary-card h4 { 
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 3px; color: var(--c-cyan); margin-bottom: 20px;
+}
+.order-line {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.order-line-name { color: var(--c-light); }
+.order-line-price { font-family: var(--font-en); font-weight: 500; }
+.order-divider { height: 1px; background: rgba(0,229,255,0.15); margin: 16px 0; }
+.order-total-label { font-size: 13px; color: var(--c-mist); }
+.order-total-amount { font-family: var(--font-en); font-size: 22px; font-weight: 700; }
+.payment-methods {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 20px 0;
+}
+.payment-method {
+  border: 1px solid rgba(138,155,181,0.2); padding: 16px 12px;
+  text-align: center; cursor: pointer; border-radius: 2px;
+  transition: all 0.2s; font-size: 13px; color: var(--c-mist);
+}
+.payment-method.selected {
+  border-color: rgba(0,229,255,0.5); background: rgba(0,229,255,0.08);
+  color: var(--c-cyan);
+}
+.payment-method:hover { border-color: rgba(0,229,255,0.3); }
+.payment-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+.bank-info {
+  background: var(--c-deep); border: 1px solid rgba(138,155,181,0.15);
+  padding: 20px; margin: 20px 0; font-size: 13px;
+}
+.bank-info h4 { color: var(--c-cyan); margin-bottom: 12px; font-size: 12px; letter-spacing: 3px; }
+.bank-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.bank-key { color: var(--c-mist); }
+.bank-val { color: var(--c-white); font-weight: 500; }
+.btn-place-order {
+  width: 100%; padding: 18px; background: var(--c-cyan); color: var(--c-void);
+  border: none; font-size: 15px; letter-spacing: 4px; font-weight: 700;
+  cursor: pointer; border-radius: 2px; transition: all 0.2s; margin-top: 20px;
+}
+.btn-place-order:hover { background: #fff; }
+
+/* SUCCESS */
+.order-success {
+  text-align: center; padding: 80px 40px;
+}
+.order-success .check-icon {
+  width: 80px; height: 80px; margin: 0 auto 30px;
+  border-radius: 50%; background: rgba(0,229,255,0.1);
+  border: 2px solid var(--c-cyan);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+}
+.order-success h2 { font-family: var(--font-serif); font-size: 36px; font-weight: 300; margin-bottom: 16px; }
+.order-success p { color: var(--c-mist); line-height: 2; margin-bottom: 10px; }
+
+/* FOOTER */
+footer {
+  background: var(--c-void); padding: 80px;
+  border-top: 1px solid rgba(0,229,255,0.08);
+}
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 60px;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: var(--font-en); font-weight: 700; font-size: 20px;
+  letter-spacing: 4px; margin-bottom: 16px;
+}
+.footer-logo span { color: var(--c-cyan); }
+.footer-tagline { font-size: 13px; color: var(--c-mist); line-height: 1.9; max-width: 280px; }
+.footer-col h4 {
+  font-family: var(--font-en); font-size: 11px;
+  letter-spacing: 3px; color: var(--c-cyan); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a {
+  color: var(--c-mist); text-decoration: none; font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--c-white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06); padding-top: 30px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 12px; color: var(--c-mist); }
+
+/* NOTICE BANNER */
+.notice-banner {
+  background: linear-gradient(90deg, rgba(240,192,96,0.15), rgba(0,229,255,0.1));
+  border-bottom: 1px solid rgba(240,192,96,0.2);
+  padding: 10px 80px; text-align: center;
+  font-size: 12px; letter-spacing: 1px; color: var(--c-gold);
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+}
+
+/* REVEAL ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.23,1,.32,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--c-cyan); color: var(--c-void); padding: 12px 30px;
+  font-size: 13px; letter-spacing: 2px; font-weight: 700; border-radius: 2px;
+  opacity: 0; transition: all 0.3s; z-index: 9999; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 1024px) {
+  nav { padding: 20px 30px; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 30px 80px; }
+  .hero-scroll { right: 30px; }
+  .stats-band { padding: 40px 30px; grid-template-columns: repeat(2, 1fr); }
+  .manifesto { padding: 80px 30px; grid-template-columns: 1fr; gap: 40px; }
+  .section-header { padding: 60px 30px 0; }
+  .category-tabs { padding: 0 30px; }
+  .products-section { padding: 0 30px 80px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .modal-layout { grid-template-columns: 1fr; }
+  .mission { padding: 80px 30px; grid-template-columns: 1fr; }
+  .inquiry-section { padding: 80px 30px; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { padding: 60px 30px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cart-drawer { width: 100vw; right: -100vw; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NOTICE BANNER -->
+<div class="notice-banner">
+  ⚠ 全ての商品は中国からの輸入品です。関税・送料は購入者ご負担となります。
+  <span style="color:var(--c-cyan);">正規輸入・通関サポートあり</span>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">KŪKAN <span>ROBOTICS</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">製品</a></li>
+    <li><a href="#mission">会社について</a></li>
+    <li><a href="#inquiry">お問い合わせ</a></li>
+  </ul>
+  <div class="nav-cart" onclick="toggleCart()">
+    カート <span class="cart-count" id="cartCount">0</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <!-- Autoplay YouTube embed - robot/tech showcase video -->
+    <iframe 
+      src="https://www.youtube.com/embed/fn3KWM1kuAw?autoplay=1&mute=1&loop=1&playlist=fn3KWM1kuAw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+      title="KŪKAN ROBOTICS"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">KŪKAN ROBOTICS · 中国最先端テクノロジー</div>
+    <h1 class="hero-title">
+      自然と融合する
+      <em>知性の時代へ</em>
+    </h1>
+    <p class="hero-subtitle">
+      中国の最先端ロボット技術を日本へ。<br>
+      ロボット犬、ドローン、自動化システム——<br>
+      未来は、もうここにある。
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">製品を見る</a>
+      <a href="#inquiry" class="btn-ghost">お問い合わせ</a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL DOWN</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-item">
+    <span class="stat-num">9+</span>
+    <span class="stat-label">取扱製品数</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">製品カテゴリー</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">150%</span>
+    <span class="stat-label">仕入れ価格比</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">通関</span>
+    <span class="stat-label">フルサポート</span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-text reveal">
+    <h2>自然のような<span>なめらかさ</span>、<br>宇宙的な<span>知性</span></h2>
+    <p>中国のロボット工学は今、世界を再定義しています。かつてSFの産物だったものが、私たちの日常に静かに、しかし確実に侵食してきています。</p>
+    <p>KŪKAN ROBOTICSは、その最前線にある製品だけを厳選し、日本の皆様にお届けします。テクノロジーと美学が交差する場所、それが空間（くうかん）です。</p>
+  </div>
+  <div class="manifesto-visual reveal">
+    <div class="manifesto-orb"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="160" stroke="rgba(0,229,255,0.06)" stroke-width="1" stroke-dasharray="4 8"/>
+      <circle cx="200" cy="200" r="120" stroke="rgba(0,229,255,0.04)" stroke-width="1" stroke-dasharray="2 12"/>
+      <line x1="200" y1="40" x2="200" y2="100" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+      <line x1="200" y1="300" x2="200" y2="360" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+      <line x1="40" y1="200" x2="100" y2="200" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+      <line x1="300" y1="200" x2="360" y2="200" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+      <circle cx="200" cy="40" r="4" fill="rgba(0,229,255,0.4)"/>
+      <circle cx="200" cy="360" r="4" fill="rgba(0,229,255,0.4)"/>
+      <circle cx="40" cy="200" r="4" fill="rgba(0,229,255,0.4)"/>
+      <circle cx="360" cy="200" r="4" fill="rgba(0,229,255,0.4)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-header-left">
+      <span class="section-tag">PRODUCT LINEUP</span>
+      <h2 class="section-title">製品ラインアップ</h2>
+    </div>
+    <span class="section-sub">全商品 通関・輸入サポート込み</span>
+  </div>
+
+  <div class="category-tabs" id="categoryTabs">
+    <button class="cat-tab active" onclick="filterProducts('all', this)">全製品</button>
+    <button class="cat-tab" onclick="filterProducts('robot-dog', this)">🤖 ロボット犬</button>
+    <button class="cat-tab" onclick="filterProducts('drone', this)">🚁 ドローン</button>
+    <button class="cat-tab" onclick="filterProducts('humanoid', this)">🦾 ヒューマノイド</button>
+  </div>
+
+  <div class="products-section">
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-section">
+  <div class="section-header reveal" style="padding-bottom:40px">
+    <div class="section-header-left">
+      <span class="section-tag">USE CASES</span>
+      <h2 class="section-title">活用シーン</h2>
+    </div>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=640&q=80" alt="製造現場"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=640&q=80" alt="スマートホーム"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=640&q=80" alt="農業自動化"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=640&q=80" alt="警備・監視"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=640&q=80" alt="エンタメ"></div>
+    <div class="gallery-img"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=640&q=80" alt="AIロボット"></div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-label reveal">ABOUT US</div>
+  <div class="mission-body">
+    <h2 class="reveal">日本と中国の<span>テクノロジーを</span><br>繋ぐ架け橋</h2>
+    <div class="mission-points">
+      <div class="mission-point reveal">
+        <div class="mission-point-num">01</div>
+        <h4>厳選された製品</h4>
+        <p>中国の最先端メーカーから、品質・革新性の基準を満たした製品のみを厳選します。</p>
+      </div>
+      <div class="mission-point reveal">
+        <div class="mission-point-num">02</div>
+        <h4>通関フルサポート</h4>
+        <p>輸入手続き・関税申告を完全サポート。複雑な通関もお任せください。</p>
+      </div>
+      <div class="mission-point reveal">
+        <div class="mission-point-num">03</div>
+        <h4>透明な価格体系</h4>
+        <p>仕入れ価格の150%。送料・関税は実費精算で、隠れた費用は一切ありません。</p>
+      </div>
+      <div class="mission-point reveal">
+        <div class="mission-point-num">04</div>
+        <h4>After Salesサポート</h4>
+        <p>購入後の使い方サポート、トラブル対応も日本語で丁寧に対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY -->
+<section class="inquiry-section" id="inquiry">
+  <div class="inquiry-inner">
+    <h2 class="reveal">お問い合わせ</h2>
+    <p class="reveal">製品に関するご質問、ご注文前のご相談はお気軽にどうぞ。<br>通常1〜2営業日以内に返信いたします。</p>
+    <form class="inquiry-form reveal" onsubmit="submitInquiry(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>お名前 *</label>
+          <input type="text" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label>会社名</label>
+          <input type="text" placeholder="株式会社○○">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>メールアドレス *</label>
+          <input type="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>お電話番号</label>
+          <input type="tel" placeholder="090-1234-5678">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ご関心の製品</label>
+        <select>
+          <option>製品を選択してください</option>
+          <option>Unitree B2 産業用ロボット犬</option>
+          <option>Unitree Go2 ロボット犬</option>
+          <option>Boston Dynamics Spot互換機</option>
+          <option>DJI Agras T50 農業ドローン</option>
+          <option>DJI Matrice 350 RTK</option>
+          <option>EHang 216 空飛ぶタクシー</option>
+          <option>Unitree H1 ヒューマノイドロボット</option>
+          <option>Fourier GR-1</option>
+          <option>Walker X ヒューマノイド</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ご質問・ご要望</label>
+        <textarea placeholder="ご質問やご要望をご記入ください..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">送信する →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">KŪKAN <span>ROBOTICS</span></div>
+      <p class="footer-tagline">中国最先端ロボット・自動化製品の日本正規輸入販売。未来のテクノロジーを、今日あなたの手に。</p>
+    </div>
+    <div class="footer-col">
+      <h4>製品</h4>
+      <ul>
+        <li><a href="#products">ロボット犬</a></li>
+        <li><a href="#products">ドローン</a></li>
+        <li><a href="#products">ヒューマノイド</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>サービス</h4>
+      <ul>
+        <li><a href="#inquiry">輸入代行</a></li>
+        <li><a href="#inquiry">通関サポート</a></li>
+        <li><a href="#inquiry">アフターサービス</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>会社情報</h4>
+      <ul>
+        <li><a href="#mission">会社について</a></li>
+        <li><a href="#inquiry">お問い合わせ</a></li>
+        <li><a href="#">特定商取引法</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 KŪKAN ROBOTICS. All rights reserved. | 中国製品輸入販売業</p>
+    <p style="color:var(--c-gold);font-size:12px;">全商品 輸入品 · 関税・送料別途 · 通関サポート付き</p>
+  </div>
+</footer>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal-inner">
+    <div class="modal-card">
+      <div class="modal-close" onclick="closeModal()">✕</div>
+      <div class="modal-layout">
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="modal-info" id="modalInfo"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>ショッピングカート</h3>
+    <div class="modal-close" onclick="toggleCart()">✕</div>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>小計</span>
+      <span id="cartSubtotal">¥0</span>
+    </div>
+    <div class="cart-total-row">
+      <span>送料・関税</span>
+      <span style="color:var(--c-gold)">別途お見積もり</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:16px">
+      <span>合計</span>
+      <span class="cart-grand" id="cartGrand">¥0</span>
+    </div>
+    <div class="cart-shipping-note">
+      ⚠ 送料・関税は購入者様のご負担となります。<br>
+      注文確認後、実費をお知らせいたします。
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">注文手続きへ進む →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT OVERLAY -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-inner" id="checkoutContent">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ======= PRODUCT DATA =======
+const products = [
+  {
+    id: 'b2', category: 'robot-dog', badge: 'NEW',
+    name: 'Unitree B2 産業用ロボット犬',
+    shortDesc: '最強の産業グレードロボット犬。過酷な現場でも自律稼働。',
+    price: 4200000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80',
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&q=80',
+      'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&q=80',
+    ],
+    videoId: 'fn3KWM1kuAw',
+    desc: 'Unitree B2は、工業・農業・建設・セキュリティ用途に特化した次世代四足ロボット。最大40kgの負荷に対応し、急斜面・悪路・泥濘地でも自律航行が可能。搭載のLiDARと深度カメラにより障害物を自動回避します。',
+    specs: [
+      { k: '重量', v: '60 kg' },
+      { k: '最大積載', v: '40 kg' },
+      { k: '最大速度', v: '6 m/s' },
+      { k: '連続稼働時間', v: '4〜8時間' },
+      { k: 'IP等級', v: 'IP67 防水防塵' },
+      { k: '動作温度', v: '-20°C ～ 55°C' },
+    ],
+    notice: '本製品は産業用です。操作には専門的なトレーニングが必要です。輸入時に電波法の確認が必要な場合があります。',
+    useCases: ['工場点検・巡回監視', '農地の自動管理', '危険地帯の探索・調査', 'インフラ点検（橋梁・トンネル）'],
+  },
+  {
+    id: 'go2', category: 'robot-dog', badge: 'HOT',
+    name: 'Unitree Go2 AIロボット犬',
+    shortDesc: 'AIで感情認識・自律行動。家庭・商業用途の新スタンダード。',
+    price: 950000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80',
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&q=80',
+      'https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=400&q=80',
+    ],
+    videoId: '_NHqNHRrG-U',
+    desc: 'Unitree Go2は、GPT-4搭載のAIブレインを持つ家庭用・商業用ロボット犬。音声コマンドに反応し、自律的に行動します。ペットのような親しみやすさと、高精度センサーを兼ね備えた革命的な製品。',
+    specs: [
+      { k: '重量', v: '15 kg' },
+      { k: '最大速度', v: '5 m/s' },
+      { k: 'バッテリー', v: '約2時間' },
+      { k: 'AI搭載', v: 'GPT-4 対応' },
+      { k: 'センサー', v: '3D LiDAR + RGB-D' },
+      { k: '通信', v: 'WiFi 6 / 4G LTE' },
+    ],
+    notice: '家庭内での使用を推奨します。屋外使用時は電波法・電気用品安全法をご確認ください。',
+    useCases: ['自宅警備・監視', 'エンターテインメント・接客', 'リハビリ支援', 'イベント・展示会'],
+  },
+  {
+    id: 'spot-like', category: 'robot-dog', badge: null,
+    name: 'DEEP Robotics Lynx 高機動型ロボット犬',
+    shortDesc: 'Boston Dynamicsに匹敵する機動性。中国製で圧倒的コスパ。',
+    price: 1800000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80',
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80',
+      'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&q=80',
+      'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80',
+    ],
+    videoId: 'tF4DML7FIWk',
+    desc: 'DEEP Robotics Lynxは、Boston DynamicsのSpotに匹敵する機動性と安定性を誇る高性能ロボット犬。険しい地形でもバランスを保ち、ペイロードモジュールで様々な機器を搭載可能。',
+    specs: [
+      { k: '重量', v: '28 kg' },
+      { k: '最大積載', v: '10 kg' },
+      { k: '最大速度', v: '4.5 m/s' },
+      { k: 'バッテリー', v: '約3時間' },
+      { k: 'IP等級', v: 'IP53' },
+      { k: 'プログラミング', v: 'ROS 2 対応' },
+    ],
+    notice: '商業・研究用途向け製品です。プログラミング知識があるとより活用できます。',
+    useCases: ['研究・開発', 'セキュリティ巡回', '配送・運搬', '農業管理'],
+  },
+  {
+    id: 'agras', category: 'drone', badge: 'NEW',
+    name: 'DJI Agras T50 農業用ドローン',
+    shortDesc: '50kgの農薬を搭載し、一時間で100畝を散布。農業革命を起こす。',
+    price: 2800000,
+    costNote: '仕入れ価格の150%。関税・送料別途。航空法申請必須。',
+    image: 'https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=400&q=80',
+      'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=400&q=80',
+      'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&q=80',
+      'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80',
+    ],
+    videoId: 'mE3IYvOFWXE',
+    desc: 'DJI Agras T50は世界最先端の農業用ドローン。50Lの大容量タンクと高精度散布システムにより、農薬・肥料の均一散布を自動化。RTK測位と農地自動マッピングにより、熟練農家不要の完全自動農業を実現。',
+    specs: [
+      { k: 'ペイロード（液体）', v: '50 L' },
+      { k: 'ペイロード（固体）', v: '40 kg' },
+      { k: '散布面積/時', v: '最大40ヘクタール' },
+      { k: 'RTK精度', v: '±10 cm' },
+      { k: '飛行時間', v: '約17分（満載時）' },
+      { k: 'IP等級', v: 'IP67' },
+    ],
+    notice: '航空法に基づき、日本での使用には国土交通省への申請が必要です。農薬散布には農薬取締法の許可が必要な場合があります。',
+    useCases: ['水田・畑の農薬散布', '肥料空中散布', '播種・種まき', '農地測量・マッピング'],
+  },
+  {
+    id: 'matrice', category: 'drone', badge: null,
+    name: 'DJI Matrice 350 RTK 産業用ドローン',
+    shortDesc: '航続55分、IP55防水。プロ向け産業ドローンの決定版。',
+    price: 1650000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80',
+      'https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=400&q=80',
+      'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=400&q=80',
+      'https://images.unsplash.com/photo-1471879832106-c7ab9e0cee23?w=400&q=80',
+    ],
+    videoId: '6A7hHKhzJKo',
+    desc: 'DJI Matrice 350 RTKは、インフラ点検・測量・捜索救助・物流など多岐にわたる産業用途に対応するエンタープライズドローン。最大3つのカメラを同時搭載可能で、RTK高精度測位により誤差2cm以下の3Dマッピングを実現。',
+    specs: [
+      { k: '最大飛行時間', v: '55分' },
+      { k: '最大速度', v: '23 m/s' },
+      { k: '最大伝送距離', v: '30 km' },
+      { k: 'IP等級', v: 'IP55' },
+      { k: 'ペイロード', v: '2.7 kg' },
+      { k: 'RTK精度', v: '水平1cm + 1ppm' },
+    ],
+    notice: '飛行には国土交通省登録・操縦ライセンス（1等・2等）が必要です。目視外飛行には特別な許可が必要です。',
+    useCases: ['インフラ・構造物点検', 'GIS測量・3Dマッピング', '捜索救助活動', '物流・配送'],
+  },
+  {
+    id: 'ehang', category: 'drone', badge: 'HOT',
+    name: 'EHang EH216-S 電動エアタクシー',
+    shortDesc: '2人乗り完全自律電動航空機。空のタクシーが現実に。',
+    price: 45000000,
+    costNote: '仕入れ価格の150%。特別輸入許可・航空法認証が必要。',
+    image: 'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=400&q=80',
+      'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&q=80',
+      'https://images.unsplash.com/photo-1508444845599-5c89863b1c44?w=400&q=80',
+      'https://images.unsplash.com/photo-1471879832106-c7ab9e0cee23?w=400&q=80',
+    ],
+    videoId: 'P_nWEGrZqXU',
+    desc: 'EHang EH216-Sは中国民用航空局（CAAC）認証を取得した世界初の量産型自律空飛ぶタクシー。パイロット不要の完全自律飛行で2名を輸送。観光地での空中体験、VIP輸送、緊急医療輸送など革新的な活用が期待されます。',
+    specs: [
+      { k: '定員', v: '2名' },
+      { k: '最大航続距離', v: '35 km' },
+      { k: '最大速度', v: '130 km/h' },
+      { k: '飛行時間', v: '約25分' },
+      { k: '最大高度', v: '3,000 m' },
+      { k: '認証', v: 'CAAC型式証明取得済' },
+    ],
+    notice: '日本での運用には国土交通省・航空局の特別許可が必要です。現時点では実証実験・展示目的での導入をお勧めします。',
+    useCases: ['観光地での遊覧飛行', 'VIP・役員輸送', '緊急医療・臓器搬送', 'リゾート間シャトル'],
+  },
+  {
+    id: 'h1', category: 'humanoid', badge: 'NEW',
+    name: 'Unitree H1 ヒューマノイドロボット',
+    shortDesc: '二足歩行・走行対応。世界最速クラスの汎用ヒューマノイド。',
+    price: 8500000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&q=80',
+      'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80',
+      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80',
+    ],
+    videoId: 'GzX1qOIO1bE',
+    desc: 'Unitree H1は、3.3 m/sの走行速度を誇る世界最速クラスのヒューマノイドロボット。全身26自由度で人間と同等の動作を再現。GPUクラスタによるリアルタイムAI処理で、複雑な環境での自律行動が可能。',
+    specs: [
+      { k: '身長', v: '180 cm' },
+      { k: '重量', v: '47 kg' },
+      { k: '自由度', v: '26 DOF' },
+      { k: '最大走行速度', v: '3.3 m/s' },
+      { k: 'バッテリー', v: '約2時間' },
+      { k: '搭載CPU/GPU', v: 'NVIDIA Orin NX' },
+    ],
+    notice: '研究・産業・エンターテインメント用途の製品です。一般公道での使用は法律により制限されています。',
+    useCases: ['製造ライン・工場作業', '倉庫・物流自動化', 'ショールーム・展示', '研究・AI開発'],
+  },
+  {
+    id: 'gr1', category: 'humanoid', badge: 'HOT',
+    name: 'Fourier GR-1 ヒューマノイドロボット',
+    shortDesc: '医療・リハビリ向け特化型。人体に最も近い動作精度。',
+    price: 12000000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=400&q=80',
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&q=80',
+      'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=80',
+    ],
+    videoId: 'v7w7gAjSvqc',
+    desc: 'Fourier GR-1は医療・リハビリ分野に特化したヒューマノイドロボット。電動アクチュエーター40基を搭載し、繊細なグリップから重量物搬送まで幅広く対応。高齢者介護・病院サポートの新時代を切り開きます。',
+    specs: [
+      { k: '身長', v: '165 cm' },
+      { k: '重量', v: '55 kg' },
+      { k: 'アクチュエーター', v: '40基' },
+      { k: '把持力', v: '10 kg/手' },
+      { k: 'バッテリー', v: '約1.5時間' },
+      { k: '特徴', v: '医療グレード力覚センサー' },
+    ],
+    notice: '医療機器としての認可は別途必要です。現時点では研究・デモンストレーション用途での導入をお勧めします。',
+    useCases: ['高齢者介護補助', '病院でのサポート業務', 'リハビリ支援', '危険作業の代替'],
+  },
+  {
+    id: 'walkerx', category: 'humanoid', badge: null,
+    name: 'UBTECH Walker X AI ヒューマノイド',
+    shortDesc: '41自由度の超柔軟ボディ。商業・サービス業用途の最前線。',
+    price: 9800000,
+    costNote: '仕入れ価格の150%。関税・送料別途。',
+    image: 'https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=400&q=80',
+      'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=400&q=80',
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&q=80',
+      'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=400&q=80',
+    ],
+    videoId: 'BdVJJGM7OaE',
+    desc: 'UBTECH Walker Xは商業・サービス業向けに設計された次世代ヒューマノイドロボット。41自由度の高機動ボディと顔認識AIにより、自然な接客・案内・警備業務をこなします。ホテル・ショッピングモール・空港での導入実績多数。',
+    specs: [
+      { k: '自由度', v: '41 DOF' },
+      { k: '身長', v: '170 cm' },
+      { k: '重量', v: '77 kg' },
+      { k: '自律行動', v: '完全自律' },
+      { k: '顔認識', v: '1秒以内' },
+      { k: 'LiDAR', v: '360° 3D' },
+    ],
+    notice: '商業用途向け製品です。設置・稼働には専門技術者による初期設定が必要です。',
+    useCases: ['ホテル・旅館のコンシェルジュ', '商業施設の案内・警備', '展示会・ショールーム', '空港・駅案内'],
+  },
+];
+
+// ======= STATE =======
+let cart = JSON.parse(localStorage.getItem('kukanCart') || '[]');
+let currentProduct = null;
+let currentQty = 1;
+let selectedPayment = 'bank';
+let activeCategory = 'all';
+
+// ======= RENDER PRODUCTS =======
+function renderProducts(cat) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card reveal" onclick="openProduct('${p.id}')">
+      <div class="product-img-wrap">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<div class="product-badge ${p.badge === 'NEW' ? 'new' : p.badge === 'HOT' ? 'hot' : ''}">${p.badge}</div>` : ''}
+        <div class="product-overlay"></div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${getCatLabel(p.category)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.shortDesc}</div>
+        <div class="product-footer">
+          <div class="product-price">¥${p.price.toLocaleString()}<small>〜</small></div>
+          <button class="btn-add" onclick="event.stopPropagation();addToCart('${p.id}')">カートへ</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function getCatLabel(cat) {
+  return { 'robot-dog': 'ROBOT DOG', 'drone': 'DRONE', 'humanoid': 'HUMANOID' }[cat] || cat.toUpperCase();
+}
+
+function filterProducts(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ======= PRODUCT MODAL =======
+function openProduct(id) {
+  currentProduct = products.find(p => p.id === id);
+  currentQty = 1;
+  if (!currentProduct) return;
+  
+  const mediaDiv = document.getElementById('modalMedia');
+  const infoDiv = document.getElementById('modalInfo');
+  
+  mediaDiv.innerHTML = `
+    <div class="modal-video-wrap">
+      <iframe src="https://www.youtube.com/embed/${currentProduct.videoId}?autoplay=1&mute=1&rel=0&modestbranding=1" 
+        allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <div class="modal-thumbs">
+      ${currentProduct.images.map((img, i) => `
+        <div class="modal-thumb ${i===0?'active':''}" onclick="setThumb(this, '${img}')">
+          <img src="${img}" alt="">
+        </div>
+      `).join('')}
+    </div>
+  `;
+  
+  infoDiv.innerHTML = `
+    <div class="modal-cat">${getCatLabel(currentProduct.category)}</div>
+    <div class="modal-title">${currentProduct.name}</div>
+    <div class="modal-price-block">
+      <div class="modal-price-main">¥${currentProduct.price.toLocaleString()}<span style="font-size:16px;color:var(--c-mist)"> 〜</span></div>
+      <div class="modal-price-note">
+        ⚠ 上記は商品代金のみです。<br>
+        関税・通関手数料・国内送料は別途購入者様のご負担となります。<br>
+        注文後に詳細費用をお知らせします。
+      </div>
+    </div>
+    <div class="modal-desc">${currentProduct.desc}</div>
+    <div class="modal-specs">
+      <h4>主要スペック</h4>
+      ${currentProduct.specs.map(s => `
+        <div class="spec-row"><span class="spec-key">${s.k}</span><span class="spec-val">${s.v}</span></div>
+      `).join('')}
+    </div>
+    <div class="modal-specs">
+      <h4>活用シーン</h4>
+      ${currentProduct.useCases.map(u => `
+        <div class="spec-row"><span class="spec-key" style="color:var(--c-light)">▸ ${u}</span></div>
+      `).join('')}
+    </div>
+    <div class="modal-notice">
+      <strong>⚠ ご注意・使用上の注意</strong>${currentProduct.notice}
+    </div>
+    <div class="modal-qty">
+      <span class="qty-label">数量</span>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">－</button>
+        <div class="qty-num" id="qtyNum">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">＋</button>
+      </div>
+    </div>
+    <button class="btn-order-now" onclick="addToCartFromModal()">
+      カートに追加 → ¥${currentProduct.price.toLocaleString()}
+    </button>
+  `;
+  
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function setThumb(el, imgUrl) {
+  document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function changeQty(delta) {
+  currentQty = Math.max(1, currentQty + delta);
+  document.getElementById('qtyNum').textContent = currentQty;
+  const totalPrice = (currentProduct.price * currentQty).toLocaleString();
+  document.querySelector('.btn-order-now').textContent = `カートに追加 → ¥${totalPrice}`;
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+  // stop video
+  const iframe = document.querySelector('#modalMedia iframe');
+  if (iframe) iframe.src = iframe.src;
+}
+
+function addToCartFromModal() {
+  if (!currentProduct) return;
+  addToCartItem(currentProduct, currentQty);
+  closeModal();
+}
+
+// ======= CART =======
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (p) addToCartItem(p, 1);
+}
+
+function addToCartItem(product, qty) {
+  const existing = cart.find(i => i.id === product.id);
+  if (existing) existing.qty += qty;
+  else cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
+  saveCart(); renderCartBadge(); renderCartDrawer();
+  showToast(`「${product.name}」をカートに追加しました`);
+  toggleCart(true);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart(); renderCartBadge(); renderCartDrawer();
+}
+
+function saveCart() { localStorage.setItem('kukanCart', JSON.stringify(cart)); }
+
+function renderCartBadge() {
+  const total = cart.reduce((a, i) => a + i.qty, 0);
+  document.getElementById('cartCount').textContent = total;
+}
+
+function renderCartDrawer() {
+  const body = document.getElementById('cartBody');
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty">カートは空です</div>';
+    document.getElementById('cartSubtotal').textContent = '¥0';
+    document.getElementById('cartGrand').textContent = '¥0';
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img"><img src="${item.image}" alt=""></div>
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-qty">数量: ${item.qty}</div>
+      </div>
+      <div>
+        <div class="cart-item-price">¥${(item.price * item.qty).toLocaleString()}</div>
+        <div class="cart-remove" onclick="removeFromCart('${item.id}')">×</div>
+      </div>
+    </div>
+  `).join('');
+  const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  document.getElementById('cartSubtotal').textContent = `¥${subtotal.toLocaleString()}`;
+  document.getElementById('cartGrand').textContent = `¥${subtotal.toLocaleString()}`;
+}
+
+function toggleCart(open) {
+  const drawer = document.getElementById('cartDrawer');
+  if (open === true) drawer.classList.add('open');
+  else if (open === false) drawer.classList.remove('open');
+  else drawer.classList.toggle('open');
+}
+
+// ======= CHECKOUT =======
+function openCheckout() {
+  if (cart.length === 0) { showToast('カートが空です'); return; }
+  toggleCart(false);
+  renderCheckout();
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCheckout() {
+  const subtotal = cart.reduce((a, i) => a + i.price * i.qty, 0);
+  const content = document.getElementById('checkoutContent');
+  content.innerHTML = `
+    <button onclick="closeCheckout()" style="background:transparent;border:none;color:var(--c-mist);cursor:pointer;font-size:13px;margin-bottom:20px;">← 戻る</button>
+    <h2>注文手続き</h2>
+    <p>商品代金のみの合計です。送料・関税は注文確認後に別途ご連絡します。</p>
+    
+    <div class="checkout-notice">
+      <h4>⚠ 重要：費用についてのご説明</h4>
+      全商品は中国より輸入します。以下の費用が別途必要です：<br>
+      ・<strong>関税・通関費用</strong>：商品により異なります（商品価格の数%〜20%程度）<br>
+      ・<strong>国際送料・国内配送料</strong>：重量・サイズにより異なります<br>
+      注文確認後、5営業日以内に全費用の見積もりをメールでお送りします。<br>
+      費用確認後のキャンセルも可能です。
+    </div>
+
+    <div class="order-summary-card">
+      <h4>注文内容</h4>
+      ${cart.map(item => `
+        <div class="order-line">
+          <span class="order-line-name">${item.name} × ${item.qty}</span>
+          <span class="order-line-price">¥${(item.price * item.qty).toLocaleString()}</span>
+        </div>
+      `).join('')}
+      <div class="order-divider"></div>
+      <div class="order-line">
+        <span class="order-total-label">商品合計</span>
+        <span class="order-total-amount">¥${subtotal.toLocaleString()}</span>
+      </div>
+      <div class="order-line">
+        <span class="order-total-label">送料・関税</span>
+        <span style="color:var(--c-gold)">注文後にお知らせ</span>
+      </div>
+    </div>
+
+    <div class="checkout-section-title">お客様情報</div>
+    <div class="checkout-form">
+      <div class="form-row">
+        <div class="form-group"><label>お名前 *</label><input type="text" id="co-name" placeholder="山田 太郎" required></div>
+        <div class="form-group"><label>会社名</label><input type="text" id="co-company" placeholder="任意"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>メールアドレス *</label><input type="email" id="co-email" placeholder="example@email.com" required></div>
+        <div class="form-group"><label>電話番号 *</label><input type="tel" id="co-phone" placeholder="090-1234-5678" required></div>
+      </div>
+      <div class="form-group"><label>郵便番号 *</label><input type="text" id="co-zip" placeholder="〒 000-0000" required></div>
+      <div class="form-group"><label>住所 *</label><input type="text" id="co-address" placeholder="都道府県・市区町村・番地" required></div>
+      <div class="form-group"><label>建物名・部屋番号</label><input type="text" id="co-address2" placeholder="任意"></div>
+    </div>
+
+    <div class="checkout-section-title">お支払い方法</div>
+    <div class="payment-methods">
+      <div class="payment-method ${selectedPayment==='bank'?'selected':''}" onclick="selectPayment('bank',this)">
+        <span class="payment-icon">🏦</span>銀行振込
+      </div>
+      <div class="payment-method ${selectedPayment==='paypay'?'selected':''}" onclick="selectPayment('paypay',this)">
+        <span class="payment-icon">📱</span>PayPay
+      </div>
+      <div class="payment-method ${selectedPayment==='card'?'selected':''}" onclick="selectPayment('card',this)">
+        <span class="payment-icon">💳</span>クレジット<br><small style="font-size:10px">(Stripe導入後)</small>
+      </div>
+    </div>
+    
+    ${selectedPayment === 'bank' ? `
+    <div class="bank-info">
+      <h4>振込先情報</h4>
+      <div class="bank-row"><span class="bank-key">銀行名</span><span class="bank-val">三菱UFJ銀行</span></div>
+      <div class="bank-row"><span class="bank-key">支店名</span><span class="bank-val">渋谷支店</span></div>
+      <div class="bank-row"><span class="bank-key">口座種別</span><span class="bank-val">普通</span></div>
+      <div class="bank-row"><span class="bank-key">口座番号</span><span class="bank-val">※注文確認メールに記載</span></div>
+      <div class="bank-row"><span class="bank-key">口座名義</span><span class="bank-val">※注文確認メールに記載</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--c-mist);margin-bottom:20px">注文後に送られる確認メールに振込先の詳細が記載されます。商品確認後14日以内にお振込みください。</p>
+    ` : selectedPayment === 'paypay' ? `
+    <p style="font-size:13px;color:var(--c-mist);margin:20px 0">注文確認後、PayPay送金用のリンクをメールにてお送りします。</p>
+    ` : `
+    <p style="font-size:13px;color:var(--c-gold);margin:20px 0">クレジット決済は近日対応予定です。現在は銀行振込またはPayPayをご利用ください。</p>
+    `}
+
+    <div class="form-group" style="margin-top:20px">
+      <label>備考・ご要望</label>
+      <textarea id="co-note" placeholder="配送日時の希望・その他ご要望など" style="width:100%;background:var(--c-deep);border:1px solid rgba(138,155,181,0.2);color:var(--c-white);padding:12px 16px;font-family:var(--font-jp);font-size:14px;border-radius:2px;outline:none;height:80px"></textarea>
+    </div>
+    
+    <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin:20px 0;font-size:13px;color:var(--c-mist)">
+      <input type="checkbox" id="co-agree" style="margin-top:3px">
+      <span>送料・関税は別途購入者負担であること、および通関に時間がかかる場合があることを理解しました。<a href="#" style="color:var(--c-cyan)">特定商取引法に基づく表記</a>を確認しました。</span>
+    </label>
+    
+    <button class="btn-place-order" onclick="placeOrder()">注文を確定する →</button>
+  `;
+}
+
+function selectPayment(method, el) {
+  selectedPayment = method;
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  renderCheckout();
+}
+
+function placeOrder() {
+  const name = document.getElementById('co-name')?.value;
+  const email = document.getElementById('co-email')?.value;
+  const phone = document.getElementById('co-phone')?.value;
+  const zip = document.getElementById('co-zip')?.value;
+  const address = document.getElementById('co-address')?.value;
+  const agree = document.getElementById('co-agree')?.checked;
+  
+  if (!name || !email || !phone || !zip || !address) {
+    showToast('必須項目を入力してください'); return;
+  }
+  if (!agree) { showToast('同意チェックボックスにチェックを入れてください'); return; }
+  
+  const orderData = {
+    id: 'ORD-' + Date.now(),
+    date: new Date().toLocaleString('ja-JP'),
+    customer: { name, email, phone, zip, address },
+    items: [...cart],
+    subtotal: cart.reduce((a, i) => a + i.price * i.qty, 0),
+    payment: selectedPayment,
+    status: '受付完了'
+  };
+  
+  // Save to localStorage (admin will read this)
+  const orders = JSON.parse(localStorage.getItem('kukanOrders') || '[]');
+  orders.unshift(orderData);
+  localStorage.setItem('kukanOrders', JSON.stringify(orders));
+  
+  cart = [];
+  saveCart(); renderCartBadge(); renderCartDrawer();
+  
+  document.getElementById('checkoutContent').innerHTML = `
+    <div class="order-success">
+      <div class="check-icon">✓</div>
+      <h2>ご注文ありがとうございます</h2>
+      <p>注文番号：<strong style="color:var(--c-cyan)">${orderData.id}</strong></p>
+      <p>登録メールアドレスに確認メールをお送りします。</p>
+      <p>送料・関税の詳細は5営業日以内にご連絡いたします。</p>
+      <p style="margin-top:30px;color:var(--c-gold)">輸入商品のため、お届けまで2〜4週間程度かかる場合があります。</p>
+      <button onclick="closeCheckout()" class="btn-primary" style="margin-top:40px">ショッピングを続ける</button>
+    </div>
+  `;
+  document.body.style.overflow = '';
+}
+
+function submitInquiry(e) {
+  e.preventDefault();
+  showToast('お問い合わせを送信しました。担当者より1〜2営業日以内にご連絡します。');
+  e.target.reset();
+}
+
+// ======= UTILS =======
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function observeReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+
+// ======= NAV SCROLL =======
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('solid', window.scrollY > 60);
+});
+
+// ======= CURSOR =======
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .product-card, .nav-cart').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform += ' scale(2)');
+  el.addEventListener('mouseleave', () => {});
+});
+
+// ======= INIT =======
+renderProducts('all');
+renderCartBadge();
+renderCartDrawer();
+observeReveal();
+</script>
+</body>
+</html>
